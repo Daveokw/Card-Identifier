@@ -38,9 +38,9 @@ python "card_identifier tkinter.py"
 
 ## GitHub Actions
 
-The keep-alive workflow checks the deployed interface every four hours and can request that Streamlit wake a sleeping application. The monthly `Record Repository Activity` workflow updates `.github/repository-heartbeat.txt` so the public repository continues to have activity even when no code is being developed. It requires Actions to be allowed to write repository contents. This creates one small bot commit per month and does not guarantee that a free Community Cloud application will never hibernate.
+The keep-alive workflow checks the deployed interface every four hours and can request that Streamlit wake a sleeping application. The monthly `Record Repository Activity` workflow updates `.github/repository-heartbeat.txt` on the first day of each month at 03:17 UTC so the repository stays active even when no code is being developed. It can also be triggered manually from the **Actions** tab. GitHub may automatically disable scheduled workflows in a public repository after roughly 60 days without repository activity; the heartbeat runs well before that limit to keep all scheduled workflows enabled.
 
-GitHub may automatically disable scheduled workflows in a public repository after 60 days without repository activity. The heartbeat is intended to prevent that condition, but if a workflow has already been disabled it must first be re-enabled from the repository's Actions page, GitHub CLI, or REST API.
+This creates one small commit per month and does not guarantee that a free Community Cloud application will never hibernate. If a workflow has already been disabled, it must first be re-enabled from the repository's Actions page, GitHub CLI, or REST API.
 
 ## Limitations
 
